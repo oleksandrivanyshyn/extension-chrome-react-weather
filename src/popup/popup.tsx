@@ -1,23 +1,33 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import './popup.css';
 import WeatherCard from './WeatherCard';
 import { InputBase, IconButton, Paper, Box } from '@material-ui/core';
 import { Add as AddIcon } from '@material-ui/icons';
 import { Grid } from '@mui/material';
+import { setStoredCities, getStoredCities } from '../utils/storage';
 
 const App: React.FC<{}> = () => {
-  const [cities, setCities] = React.useState<string[]>([
-    'Toronto',
-    'New York',
-    'Error',
-  ]);
+  const [cities, setCities] = React.useState<string[]>([]);
   const [cityInput, setCityInput] = React.useState<string>('');
+
+  useEffect(() => {
+    getStoredCities().then((cities) => setCities(cities));
+  }, [cities]);
+
   const handleCityButtonClick = () => {
-    if (cityInput.trim() !== '') setCities([...cities, cityInput]);
+    if (cityInput === '') {
+      return;
+    }
+    const updatedCities = [...cities, cityInput];
+    setStoredCities(updatedCities).then(() => {
+      setCities(updatedCities);
+      setCityInput('');
+    });
   };
   const handleCityDeleteButtonClick = (index: number) => {
-    setCities(cities.filter((_, i) => i !== index));
+    const updatedCities = cities.filter((_, i) => i !== index);
+    setStoredCities(updatedCities).then(() => setCities(updatedCities));
   };
   return (
     <Box mx="8px" my="16px">

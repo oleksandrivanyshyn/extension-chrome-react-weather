@@ -1,4 +1,5 @@
-// TODO: background script
-chrome.runtime.onInstalled.addListener(() => {
-  // TODO: on installed function
-})
+import { setStoredCities } from '../utils/storage';
+
+chrome.runtime.onInstalled.addListener(async () => {
+  await setStoredCities([]);
+});
