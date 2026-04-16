@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import './popup.css';
-import WeatherCard from './WeatherCard';
+import WeatherCard from '../components/WeatherCard';
 import { InputBase, IconButton, Paper, Box, Grid } from '@material-ui/core';
 import { Add as AddIcon } from '@material-ui/icons';
 
