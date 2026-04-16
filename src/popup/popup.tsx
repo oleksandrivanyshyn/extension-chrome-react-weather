@@ -2,18 +2,27 @@ import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import './popup.css';
 import WeatherCard from './WeatherCard';
-import { InputBase, IconButton, Paper, Box } from '@material-ui/core';
+import { InputBase, IconButton, Paper, Box, Grid } from '@material-ui/core';
 import { Add as AddIcon } from '@material-ui/icons';
-import { Grid } from '@mui/material';
-import { setStoredCities, getStoredCities } from '../utils/storage';
+
+import {
+  setStoredCities,
+  getStoredCities,
+  LocalStorageOptions,
+  getStoredOptions,
+  setStoredOptions,
+} from '../utils/storage';
 
 const App: React.FC<{}> = () => {
   const [cities, setCities] = React.useState<string[]>([]);
   const [cityInput, setCityInput] = React.useState<string>('');
-
+  const [options, setOptions] = React.useState<LocalStorageOptions | null>(
+    null,
+  );
   useEffect(() => {
     getStoredCities().then((cities) => setCities(cities));
-  }, [cities]);
+    getStoredOptions().then((options) => setOptions(options));
+  }, []);
 
   const handleCityButtonClick = () => {
     if (cityInput === '') {
@@ -29,9 +38,21 @@ const App: React.FC<{}> = () => {
     const updatedCities = cities.filter((_, i) => i !== index);
     setStoredCities(updatedCities).then(() => setCities(updatedCities));
   };
+
+  const handleTempScaleButtonClick = () => {
+    const updatedOptions: LocalStorageOptions = {
+      ...options,
+      tempScale: options.tempScale === 'metric' ? 'imperial' : 'metric',
+    };
+    setStoredOptions(updatedOptions).then(() => setOptions(updatedOptions));
+  };
+
+  if (!options) {
+    return null;
+  }
   return (
     <Box mx="8px" my="16px">
-      <Grid container>
+      <Grid container justify="space-evenly">
         <Grid>
           <Paper>
             <Box px="15px" py="5px">
@@ -46,12 +67,22 @@ const App: React.FC<{}> = () => {
             </Box>
           </Paper>
         </Grid>
+        <Grid>
+          <Paper>
+            <Box py="4px">
+              <IconButton onClick={handleTempScaleButtonClick}>
+                {options.tempScale === 'metric' ? '\u2103' : '\u2109'}
+              </IconButton>
+            </Box>
+          </Paper>
+        </Grid>
       </Grid>
 
       {cities.map((city, index) => (
         <WeatherCard
           key={index}
           city={city}
+          tempScale={options.tempScale}
           onDelete={() => handleCityDeleteButtonClick(index)}
         />
       ))}

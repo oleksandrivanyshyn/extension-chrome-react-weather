@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Box, Card, CardContent, Typography } from '@material-ui/core';
-import { fetchOpenWeatherData, OpenWeatherData } from '../../utils/api';
+import {
+  fetchOpenWeatherData,
+  OpenWeatherData,
+  OpenWeatherTempScale,
+} from '../../utils/api';
 import './WeatherCard.css';
 import { Button, CardActions } from '@mui/material';
 
@@ -24,23 +28,24 @@ const WeatherCardContainer: React.FC<{
   );
 };
 
-const WeatherCard: React.FC<{ city: string; onDelete?: () => void }> = ({
-  city,
-  onDelete,
-}) => {
+const WeatherCard: React.FC<{
+  city: string;
+  tempScale: OpenWeatherTempScale;
+  onDelete?: () => void;
+}> = ({ city, tempScale, onDelete }) => {
   const [weatherData, setWeatherData] = useState<OpenWeatherData | null>(null);
   const [cardState, setCardState] = useState<'loading' | 'error' | 'ready'>(
     'loading',
   );
 
   useEffect(() => {
-    fetchOpenWeatherData(city)
+    fetchOpenWeatherData(city, tempScale)
       .then((data) => {
         setWeatherData(data);
         setCardState('ready');
       })
       .catch(() => setCardState('error'));
-  }, [city]);
+  }, [city, tempScale]);
 
   if (cardState === 'loading' || cardState === 'error') {
     return (
