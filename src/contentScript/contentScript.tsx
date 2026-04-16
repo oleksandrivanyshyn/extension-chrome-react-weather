@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import { Card } from '@material-ui/core';
 import WeatherCard from '../components/WeatherCard';
 import { getStoredOptions, LocalStorageOptions } from '../utils/storage';
+import { Messages } from '../utils/messages';
 import './contentScript.css';
 
 const App: React.FC<{}> = () => {
@@ -15,6 +16,19 @@ const App: React.FC<{}> = () => {
       setIsActive(options.hasAutoOverlay);
     });
   }, []);
+
+  const handleMessages = (msg: Messages) => {
+    if (msg === Messages.TOGGLE_OVERLAY) {
+      setIsActive(!isActive);
+    }
+  };
+
+  useEffect(() => {
+    chrome.runtime.onMessage.addListener(handleMessages);
+    return () => {
+      chrome.runtime.onMessage.removeListener(handleMessages);
+    };
+  }, [isActive]);
 
   if (!options) {
     return null;

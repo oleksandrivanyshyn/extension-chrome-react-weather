@@ -1,12 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Card, CardContent, Typography } from '@material-ui/core';
+import {
+  Box,
+  Button,
+  Card,
+  CardActions,
+  CardContent,
+  Typography,
+} from '@material-ui/core';
 import {
   fetchOpenWeatherData,
   OpenWeatherData,
   OpenWeatherTempScale,
 } from '../../utils/api';
 import './WeatherCard.css';
-import { Button, CardActions } from '@mui/material';
 
 const WeatherCardContainer: React.FC<{
   children: React.ReactNode;
@@ -19,7 +25,7 @@ const WeatherCardContainer: React.FC<{
         <CardActions>
           {onDelete && (
             <Button color="secondary" onClick={onDelete}>
-              Delete
+              <Typography className="weatherCard-body">Delete</Typography>
             </Button>
           )}
         </CardActions>
@@ -28,15 +34,15 @@ const WeatherCardContainer: React.FC<{
   );
 };
 
+type WeatherCardState = 'loading' | 'error' | 'ready';
+
 const WeatherCard: React.FC<{
   city: string;
   tempScale: OpenWeatherTempScale;
   onDelete?: () => void;
 }> = ({ city, tempScale, onDelete }) => {
   const [weatherData, setWeatherData] = useState<OpenWeatherData | null>(null);
-  const [cardState, setCardState] = useState<'loading' | 'error' | 'ready'>(
-    'loading',
-  );
+  const [cardState, setCardState] = useState<WeatherCardState>('loading');
 
   useEffect(() => {
     fetchOpenWeatherData(city, tempScale)
@@ -44,15 +50,15 @@ const WeatherCard: React.FC<{
         setWeatherData(data);
         setCardState('ready');
       })
-      .catch(() => setCardState('error'));
+      .catch((err) => setCardState('error'));
   }, [city, tempScale]);
 
-  if (cardState === 'loading' || cardState === 'error') {
+  if (cardState == 'loading' || cardState == 'error') {
     return (
       <WeatherCardContainer onDelete={onDelete}>
         <Typography className="weatherCard-title">{city}</Typography>
         <Typography className="weatherCard-body">
-          {cardState === 'loading'
+          {cardState == 'loading'
             ? 'Loading...'
             : 'Error: could not retrieve weather data for this city.'}
         </Typography>
@@ -67,7 +73,7 @@ const WeatherCard: React.FC<{
         {Math.round(weatherData.main.temp)}
       </Typography>
       <Typography className="weatherCard-body">
-        Feels like: {Math.round(weatherData.main.feels_like)}
+        Feels like {Math.round(weatherData.main.feels_like)}
       </Typography>
     </WeatherCardContainer>
   );
