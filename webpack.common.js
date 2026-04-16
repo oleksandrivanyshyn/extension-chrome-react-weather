@@ -35,6 +35,20 @@ module.exports = {
   },
   resolve: {
     extensions: ['.tsx', '.ts', '.js'],
+    alias: {
+      'react/jsx-runtime': path.resolve(
+        __dirname,
+        'node_modules/react/jsx-runtime.js',
+      ),
+      'react/jsx-dev-runtime': path.resolve(
+        __dirname,
+        'node_modules/react/jsx-dev-runtime.js',
+      ),
+    },
+    fallback: {
+      buffer: false,
+      crypto: false,
+    },
   },
   plugins: [
     new CleanWebpackPlugin({
@@ -53,11 +67,6 @@ module.exports = {
   output: {
     filename: '[name].js',
     path: path.resolve('dist'),
-  },
-  optimization: {
-    splitChunks: {
-      chunks: 'all',
-    },
   },
 };
 

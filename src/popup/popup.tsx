@@ -12,14 +12,25 @@ const App: React.FC<{}> = () => {
     'New York',
     'Error',
   ]);
+  const [cityInput, setCityInput] = React.useState<string>('');
+  const handleCityButtonClick = () => {
+    if (cityInput.trim() !== '') setCities([...cities, cityInput]);
+  };
+  const handleCityDeleteButtonClick = (index: number) => {
+    setCities(cities.filter((_, i) => i !== index));
+  };
   return (
     <Box mx="8px" my="16px">
       <Grid container>
         <Grid>
           <Paper>
             <Box px="15px" py="5px">
-              <InputBase placeholder="Add a city name" />
-              <IconButton>
+              <InputBase
+                placeholder="Add a city name"
+                value={cityInput}
+                onChange={(e) => setCityInput(e.target.value)}
+              />
+              <IconButton onClick={handleCityButtonClick}>
                 <AddIcon />
               </IconButton>
             </Box>
@@ -28,8 +39,13 @@ const App: React.FC<{}> = () => {
       </Grid>
 
       {cities.map((city, index) => (
-        <WeatherCard key={index} city={city} />
+        <WeatherCard
+          key={index}
+          city={city}
+          onDelete={() => handleCityDeleteButtonClick(index)}
+        />
       ))}
+      <Box height="16px" />
     </Box>
   );
 };
