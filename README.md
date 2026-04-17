@@ -1,33 +1,42 @@
-# React Chrome Extension Boilerplate
+# React Weather Chrome Extension ☁️
 
-## Getting Started
+A powerful browser extension for real-time weather monitoring. This project showcases the integration of **React** and **TypeScript** within a **Manifest V3** Chrome Extension, featuring a highly responsive UI and background data synchronization.
 
-1. `npm i` to install dependancies
-2. `npm start` to start running the fast development mode Webpack build process that bundle files into the `dist` folder
-3. `npm i --save-dev <package_name>` to install new packages
+## 🚀 Key Features
+* **Multi-City Tracking:** Add and monitor weather conditions for multiple cities simultaneously.
+* **Real-Time Data:** Fetches up-to-the-minute weather information using the OpenWeatherMap API.
+* **Unit Customization:** Seamlessly toggle between Metric (°C) and Imperial (°F) temperature scales.
+* **Smart Overlay:** A content script feature that allows an automatic weather overlay to appear on any web page you visit.
+* **Persistent Storage:** Saves your preferences and tracked cities using `chrome.storage` to ensure data persists across sessions.
+* **Modern Dev Stack:** Optimized build process using **Webpack 5** and **ts-loader**.
 
-## Loading The Chrome Extension
+## 🛠 Tech Stack
+* **Frontend:** React, Material UI (MUI v4).
+* **Language:** TypeScript.
+* **Build Tool:** Webpack 5.
+* **API:** OpenWeatherMap API.
 
-1. Open Chrome and navigate to `chrome://extensions/`
-2. Toggle on `Developer mode` in the top right corner
-3. Click `Load unpacked`
-4. Select the entire `dist` folder
+## 📦 Installation & Setup
 
-# Important Initial Steps
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/oleksandrivanyshyn/extension-chrome-react-weather.git
+    ```
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+3.  **Build the project:**
+    ```bash
+    npm run build
+    ```
+4.  **Load the extension in Chrome:**
+    * Open Chrome and go to `chrome://extensions/`.
+    * Turn on **Developer mode**.
+    * Click **Load unpacked**.
+    * Select the `dist` folder generated after the build.
 
-1. `git init` to start a new git repo for tracking your changes, do an initial base commit with all the default files
-2. Update `package.json`, important fields include `author`, `version`, `name` and `description`
-3. Update `manifest.json`, important fields include `version`, `name` and `description`
-4. Update `webpack.commmon.js`, the title in the `getHtmlPlugins` function should be your extension name
-
-# Production Build
-
-1. `npm run build` to generate a minimized production build in the `dist` folder
-2. ZIP the entire `dist` folder (e.g. `dist.zip`)
-3. Publish the ZIP file on the Chrome Web Store Developer Dashboard!
-
-## Important Default Boilerplate Notes
-
-- Folders get flattened, static references to images from HTML do not need to be relative (i.e. `icon.png` instead of `../static/icon.png`)
-- Importing local ts/tsx/css files should be relative, since Webpack will build a dependancy graph using these paths
-- Update the manifest file as per usual for chrome related permissions, references to files in here should also be flattened and not be relative
+## 📖 Key Components
+* **Popup:** The primary interface for managing and viewing weather cards.
+* **Background Script:** Manages long-running tasks and inter-script communication.
+* **Content Script:** Injects the weather overlay into target web pages based on user settings.
